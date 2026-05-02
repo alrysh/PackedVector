@@ -47,24 +47,17 @@ public:
     Node<T>* get_node() const { return current; }
     ListPtr get_owner() const { return owner; }
 
-    //в чем разница ?
-    
-    //возращает ссылку T& ? но при этом в результате будет просто значение типа T? (data)
-    //короче почему не просто T а T& в сигнатуре
     reference operator*() const {
         if (!current) 
             throw std::runtime_error("Dereferencing end iterator");
         return current->data;
     }
 
-    //тут pointer тип T* а возвращается &data
-    //&data должно давать адрес обьекта вроде
     pointer operator->() const { return &(current->data); }
 
 
     // Перемещение (ПРЕфиксный инкремент)
     Iterator& operator++() {
-        // не нужно так как при конце просто будет переход на начало?
         // if (current->next == nullptr) {
         //     std::cout << "The end of list\n"; 
         
@@ -73,11 +66,6 @@ public:
         return *this;
     }
 
-    /* Iterator& возвращает ссылку на текущий объект.
-    Проблема: Постфиксный инкремент (it++) должен вернуть «снимок» итератора
-        до того, как он сдвинулся. Если ты вернешь ссылку на this, то вызывающий
-        код получит уже измененный итератор.
-        Как правильно: Нужно возвращать просто Iterator (по значению) */
     Iterator operator++(int) {
         //просто this что вернет?
         Iterator copy = *this;
@@ -86,7 +74,7 @@ public:
         return copy;
     }
 
-    // Префиксный -- (Критически важен для std::reverse)
+    // Префиксный -- для std::reverse
     Iterator& operator--() {
         if (current) {
             current = current->prev;
@@ -132,21 +120,14 @@ public:
 
     LinkedList() : head(nullptr), tail(nullptr), sz(0) {}
 
-    // Правило пяти (RO5) 
-    // 1. Деструктор (должен вызывать clear)
-    // 2. Конструктор копирования
-    // 3. Оператор копирующего присваивания
-    // 4. Конструктор перемещения
-    // 5. Оператор перемещающего присваивания
-
     ~LinkedList() { clear(); }
 
     void clear() {
         Node<T>* current_node = head;
         while (current_node != nullptr) {
-            Node<T>* next_to_delete = current_node->next; // запоминаем адрес следующего
+            Node<T>* next_to_delete = current_node->next;
             delete current_node;                         
-            current_node = next_to_delete;               // переходим к запомненному адресу
+            current_node = next_to_delete;         
         }
         
         head = nullptr;
