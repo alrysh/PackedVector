@@ -22,10 +22,9 @@ private:
     Node<T>* current;
 
 public:
-    // ипы для совместимости с STL
     using iterator_category = std::bidirectional_iterator_tag;
     using value_type        = T;
-    using difference_type   = std::ptrdiff_t;  //че эт
+    using difference_type   = std::ptrdiff_t;
 
     using reference = std::conditional_t<IsConst, const T&, T&>;
     using pointer   = std::conditional_t<IsConst, const T*, T*>;
@@ -44,7 +43,6 @@ public:
 
     pointer operator->() const { return &(current->data); }
 
-    // Перемещение (ПРЕфиксный инкремент)
     Iterator& operator++() {
         
         if (current != nullptr)
@@ -52,7 +50,6 @@ public:
         return *this;
     }
 
-    // Сравнение 
     bool operator==(const Iterator& other) const { return current == other.current; }
     bool operator!=(const Iterator& other) const { return !(*this == other); }
 
@@ -76,10 +73,6 @@ public:
         return copy;
     }
 
-    // using iterator = Iterator<false>;
-    // using const_iterator = Iterator<true>;  
-    // using reverse_iterator = std::reverse_iterator<iterator>;
-    // using const_reverse_iterator = std::reverse_iterator<const_iterator>;
 };
 
 template <typename T>
@@ -136,9 +129,9 @@ public:
     void clear() {
         Node<T>* current_node = head;
         while (current_node != nullptr) {
-            Node<T>* next_to_delete = current_node->next; // Запоминаем адрес следующего
+            Node<T>* next_to_delete = current_node->next;
             delete current_node;                         
-            current_node = next_to_delete;               // Переход к запомненному адресу
+            current_node = next_to_delete; 
         }
         
         head = nullptr;
@@ -155,8 +148,6 @@ public:
         }
     }
 
-    // конструктор копирования 
-    // : head(another.head), tail(another.tail), sz(another.sz) - не нужно, лишнее копирование 
     LinkedList(LinkedList& another) : head(nullptr), tail(nullptr), sz(0) {
             for (const auto& item : another) {
                 this.push_back(item);
@@ -165,7 +156,6 @@ public:
     }
     
     LinkedList& operator=(LinkedList& another) {
-        //if (this.begin() != another.begin()) - неправильно, итераторы begin() у разных списков всегда не равны.
         if (this != &another) {
             clear();
 
@@ -213,7 +203,6 @@ public:
         return sz;
     }
 
-    //front, back — возвращают ссылку на первый и последний элемент
     T& front() {
         if (!empty()) 
             return head->data; 
