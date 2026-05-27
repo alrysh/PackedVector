@@ -61,7 +61,7 @@ int main() {
     std::cout << "size: " << vec.size() << " | cap: " << vec.capacity() << "\n";
 
     vec.erase(2);
-    std::cout << "erase vec2[]: ";
+    std::cout << "erase vec2[2]: ";
     for (auto x : vec) std::cout << x << " ";
     std::cout << "\n";
 
